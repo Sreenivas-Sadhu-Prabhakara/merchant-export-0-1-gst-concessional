@@ -182,10 +182,10 @@
         var tr = el("tr");
         cell(tr, "Goods", l.description + (l.hsn ? " (HSN " + l.hsn + ")" : ""));
         cell(tr, "Invoiced", qty(l.qtyMilli) + " " + l.unit, "num");
-        cell(tr, "Shipped in time", qty(l.inTimeMilli), "num");
-        cell(tr, "Unproved or straddling", qty(l.unsettledMilli), "num");
-        cell(tr, "Shipped late", qty(l.lateMilli), "num" + (l.lateMilli ? " badtext" : ""));
-        cell(tr, "Not shipped", qty(l.remainingMilli), "num" + (l.remainingMilli && s.daysLeft < 0 ? " badtext" : ""));
+        cell(tr, "Shipped in time", qty(l.inTimeMilli) + " " + l.unit, "num");
+        cell(tr, "Unproved or straddling", qty(l.unsettledMilli) + " " + l.unit, "num");
+        cell(tr, "Shipped late", qty(l.lateMilli) + " " + l.unit, "num" + (l.lateMilli ? " badtext" : ""));
+        cell(tr, "Not shipped", qty(l.remainingMilli) + " " + l.unit, "num" + (l.remainingMilli && s.daysLeft < 0 ? " badtext" : ""));
         cell(tr, "No longer qualifying", money(l.atRiskPaise), "num");
         tb.appendChild(tr);
         l.allocations.forEach(function (a) {

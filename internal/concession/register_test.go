@@ -214,8 +214,8 @@ func TestConditionsKeepItOffGreen(t *testing.T) {
 	}
 	b := book(t)
 	full(t, b, 3)
-	if s := only(t, b, "2026-02-20"); s.Level != Green {
-		t.Fatalf("baseline should be green: %s %v", s.Level, s.Reasons)
+	if s := only(t, b, "2026-02-20"); s.Level != Green || condition(s, "vii").State != NA {
+		t.Fatalf("baseline should be green with (vii) not needed: %s %v", s.Level, s.Reasons)
 	}
 
 	// Intimation never marked sent.

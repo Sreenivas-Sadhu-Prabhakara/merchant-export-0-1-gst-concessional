@@ -3,6 +3,7 @@ package concession
 import (
 	"fmt"
 	"sort"
+	"strings"
 )
 
 // Levels, worst first.
@@ -308,6 +309,15 @@ func appendOnce(xs []int, x int) []int {
 	return append(xs, x)
 }
 
+func appendOnceText(xs []string, x string) []string {
+	for _, y := range xs {
+		if y == x {
+			return xs
+		}
+	}
+	return append(xs, x)
+}
+
 func rcmcIssue(o *Order, on Date) string {
 	switch {
 	case o.RCMCValidTo.Zero():
@@ -445,12 +455,34 @@ func judgeInvoice(v *View, o *Order, inv *Invoice, r int, st InvoiceStatus, bill
 		add("v", Declared, fmt.Sprintf("order %s dated %s; copy marked sent to the officer on %s", o.Number, o.Date.Pretty(), on.Pretty()))
 	}
 
-	// (vi)/(vii) movement, and (viii) the warehouse papers.
+	// (vi) movement, (vii) aggregation, and (viii) the warehouse papers.
 	if o.Route == "direct" {
 		add("vi", Declared, "you recorded that the goods move directly to "+o.ExportFrom)
-		add("viii", NA, "not through a warehouse")
 	} else {
 		add("vi", Declared, "you recorded that the goods move directly to the registered warehouse "+o.Warehouse)
+	}
+	var withOthers []string // shipping bills that also carry another supplier's goods
+	for _, xr := range bills {
+		for _, xl := range exports[xr].Lines {
+			if i2 := v.invoice(xl.Invoice); i2 != nil {
+				if o2 := v.order(i2.Order); o2 != nil && o2.Supplier.GSTIN != o.Supplier.GSTIN {
+					withOthers = appendOnceText(withOthers, exports[xr].SBNo+" (with "+o2.Supplier.Name+")")
+				}
+			}
+		}
+	}
+	switch {
+	case len(withOthers) == 0:
+		add("vii", NA, "no shipping bill recorded carries these goods together with another supplier's")
+	case o.Route == "warehouse":
+		add("vii", Declared, fmt.Sprintf("aggregated on shipping bill %s; you recorded that the goods went through the registered warehouse %s", strings.Join(withOthers, ", "), o.Warehouse))
+	default:
+		add("vii", Check, fmt.Sprintf("shipping bill %s also carries another supplier's goods, but this order moved the goods directly to %s: supplies aggregated from several suppliers must each go to a registered warehouse first", strings.Join(withOthers, ", "), o.ExportFrom))
+		raise(Amber, "Goods from more than one supplier are on one shipping bill, but this order moved them directly rather than through a registered warehouse (condition vii)")
+	}
+	if o.Route == "direct" {
+		add("viii", NA, "not through a warehouse")
+	} else {
 		switch {
 		case wh == nil:
 			add("viii", Pending, "no receipt in the warehouse is recorded for this invoice")

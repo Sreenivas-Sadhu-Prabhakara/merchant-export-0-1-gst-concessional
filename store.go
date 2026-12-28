@@ -47,9 +47,13 @@ func OpenStore(path string) (*Store, error) {
 		// An empty file is a cut-off one, not a new register. Opening it as new would hide the loss.
 		return nil, fmt.Errorf("the data file %s is empty: put your backup copy in its place, or delete the file to start a new register", absolute)
 	}
-	loaded := concession.New()
+	loaded := &concession.Book{}
 	if err := json.Unmarshal(raw, loaded); err != nil {
 		return nil, fmt.Errorf("the data file %s is not valid JSON: %w", absolute, err)
+	}
+	if loaded.Entries == nil {
+		// This tool always writes an entries list, even an empty one. "null", "{}" or another program's file has none.
+		return nil, fmt.Errorf("the data file %s holds no register (no list of entries): it is damaged or belongs to another program. Put your backup copy in its place, or point -data at a new file", absolute)
 	}
 	loaded.Normalise()
 	s.book = loaded

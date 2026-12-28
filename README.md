@@ -63,12 +63,12 @@ A damaged, empty or cut-off file is refused at start-up with a message; it is ne
 ## Scope and accuracy: what it does NOT do
 
 - It does **not** compute the tax at the normal rate, or the interest, that falls due when the concession is lost. It states the taxable value that no longer qualifies.
-- It cannot see your shipping bill, warehouse, post or email. Conditions (iii), (vi), (viii) and (ix) rest on what you record and are shown as "declared by you".
+- It cannot see your shipping bill, warehouse, post or email. Conditions (iii), (vi), (vii), (viii) and (ix) rest on what you record and are shown as "declared by you". Goods from two suppliers on one shipping bill, moved directly rather than through a registered warehouse, are flagged "check" under condition (vii).
 - The letters are **this tool's own working layout**. Neither notification prescribes a format for the order, the copy to the officer, the warehouse papers or the proof of export. Every layout lives in one file, `internal/concession/letters.go`. Check them with your adviser and put them on your letterhead.
 - It does not file anything or connect to ICEGATE, the GST portal or any government system.
 - It does not prepare the supplier's refund claim. Form RFD-01 was replaced on 1 December 2026; the new form has its own category for suppliers to merchant exporters and asks for invoices linked to shipping bills. The proof letter's invoice-to-shipping-bill table may help the supplier, but it is not that statement. See [GST Export Refund Reconciler](https://sreenivas-sadhu-prabhakara.github.io/gst-export-refund-reconciler-6a-rfd/).
 - It does not track your export proceeds under FEMA (see [Export Proceeds Radar](https://sreenivas-sadhu-prabhakara.github.io/export-proceeds-radar-edpms-ebrc/)) or an LUT under Rule 96A (see [LUT Autopilot](https://sreenivas-sadhu-prabhakara.github.io/lut-autopilot-annual-rfd-11-pack/)). It does not tell you which council to register with (see [RCMC & Export-Council Compass](https://sreenivas-sadhu-prabhakara.github.io/rcmc-export-council-compass/)).
-- Corrections to an order or invoice keep the lines **in their positions**: line 2 stays line 2. A correction that would leave fewer lines than later entries refer to is refused.
+- Corrections to an order or invoice keep the lines **in their positions**: line 2 stays line 2, because shipping bills point at invoice lines and invoices at order lines by position. An invoice correction keeps each item where it was and adds new items at the end. A correction that would drop a line something is counted against, or put other goods in its place, is refused and names the entry; correct or withdraw that entry first.
 - One register serves one exporter. It does not sync between machines.
 
 This is a record-keeping aid, not tax advice. The notifications and your adviser govern.

@@ -342,6 +342,9 @@ func (b *Book) build(req Request, today Date) (Entry, error) {
 		o.Rates = CurrentRates()
 		if e.Corrects != 0 {
 			o.Rates = view.live[e.Corrects].Order.Rates // the figures it was first recorded under stay
+			if err := view.invoicedLinesStay(e.Corrects, view.live[e.Corrects].Order, &o); err != nil {
+				return e, err
+			}
 		}
 		e.Order = &o
 	case KindInvoice:
@@ -388,6 +391,13 @@ func (b *Book) build(req Request, today Date) (Entry, error) {
 		}
 		if len(inv.Lines) == 0 {
 			return e, errors.New("type the quantity and taxable value of at least one line from the supplier's invoice")
+		}
+		if e.Corrects != 0 {
+			old := view.invoice(e.Corrects)
+			inv.Lines = keepPlaces(old.Lines, inv.Lines)
+			if err := view.shippedLinesStay(e.Corrects, old, inv.Lines); err != nil {
+				return e, err
+			}
 		}
 		e.Invoice = &inv
 	case KindWarehouse:

@@ -14,7 +14,7 @@ import (
 // as "nothing nearing day 90".
 func TestDamagedFileIsRefused(t *testing.T) {
 	dir := t.TempDir()
-	for name, body := range map[string]string{"empty": "", "cut-off": `{"settings":{"warnDays":15},"entries":[{"v":"msme654-entry-v1","seq":1`, "not json": "hello"} {
+	for name, body := range map[string]string{"empty": "", "cut-off": `{"settings":{"warnDays":15},"entries":[{"v":"msme654-entry-v1","seq":1`, "not json": "hello", "null": "null", "no register": "{}", "another program's": `{"bundles":[]}`} {
 		path := filepath.Join(dir, strings.ReplaceAll(name, " ", "-")+".json")
 		if err := os.WriteFile(path, []byte(body), 0o600); err != nil {
 			t.Fatal(err)

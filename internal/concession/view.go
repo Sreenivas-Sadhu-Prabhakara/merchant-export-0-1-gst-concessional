@@ -312,3 +312,92 @@ func (v *View) billsOn(invoice, line int) string {
 	}
 	return "counted: " + strings.Join(names, "; ")
 }
+
+// Later entries point at lines by position: a shipping bill at an invoice's
+// line 2, an invoice at an order's line 2. A correction must not slide a
+// different item into a position something already counts against, or the
+// shipped or invoiced quantity silently moves to other goods.
+
+// keepPlaces orders a corrected invoice's lines so every order line keeps the
+// position it had in the version being replaced; lines new to the invoice go
+// at the end.
+func keepPlaces(old, next []InvoiceLine) []InvoiceLine {
+	out := make([]InvoiceLine, 0, len(next))
+	used := make([]bool, len(next))
+	for _, o := range old {
+		for i, n := range next {
+			if !used[i] && n.Line == o.Line {
+				out, used[i] = append(out, n), true
+				break
+			}
+		}
+	}
+	for i, n := range next {
+		if !used[i] {
+			out = append(out, n)
+		}
+	}
+	return out
+}
+
+// shippedLinesStay refuses an invoice correction that drops or moves a line a
+// shipping bill carries.
+func (v *View) shippedLinesStay(root int, old *Invoice, next []InvoiceLine) error {
+	o := v.order(old.Order)
+	for _, xr := range v.Roots(KindExport) {
+		x := v.export(xr)
+		for _, xl := range x.Lines {
+			if xl.Invoice != root || xl.Line >= len(old.Lines) {
+				continue
+			}
+			was := old.Lines[xl.Line].Line
+			if xl.Line < len(next) && next[xl.Line].Line == was {
+				continue
+			}
+			goods := fmt.Sprintf("order line %d", was+1)
+			if o != nil && was < len(o.Lines) {
+				goods = o.Lines[was].Description
+			}
+			return fmt.Errorf("shipping bill %s (#%d) carries %s of %s from this invoice, and this correction would drop that line or move it to another place: correct or withdraw the shipping bill first", x.SBNo, xr, FormatQty(xl.Qty), goods)
+		}
+	}
+	return nil
+}
+
+func sameGoods(a, b Line) bool {
+	return Key(a.Description) == Key(b.Description) && Key(a.Unit) == Key(b.Unit)
+}
+
+// invoicedLinesStay refuses an order correction that removes or reorders a
+// line an invoice is counted against. A line changed in place (a spelling, a
+// figure) is allowed; another of the order's goods turning up in its place,
+// or the line itself turning up elsewhere, is a move.
+func (v *View) invoicedLinesStay(root int, old *Order, next *Order) error {
+	for _, r := range v.Roots(KindInvoice) {
+		inv := v.invoice(r)
+		if inv.Order != root {
+			continue
+		}
+		for _, l := range inv.Lines {
+			i := l.Line
+			if i >= len(old.Lines) || (i < len(next.Lines) && sameGoods(old.Lines[i], next.Lines[i])) {
+				continue
+			}
+			moved := i >= len(next.Lines)
+			for k := range old.Lines {
+				if k != i && i < len(next.Lines) && sameGoods(old.Lines[k], next.Lines[i]) {
+					moved = true
+				}
+			}
+			for j := range next.Lines {
+				if j != i && sameGoods(old.Lines[i], next.Lines[j]) {
+					moved = true
+				}
+			}
+			if moved {
+				return fmt.Errorf("invoice %s (#%d) is counted against order line %d (%s), and this correction would remove that line or put other goods in its place: keep every invoiced line where it is (change its figures there, add new lines at the end), or correct that invoice first", inv.Number, r, i+1, old.Lines[i].Description)
+			}
+		}
+	}
+	return nil
+}
