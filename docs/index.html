@@ -15,7 +15,7 @@
 
 <header class="topbar">
   <div class="wrap">
-    <span class="brand"><span class="dot"></span> 0.1% Procurement Tracker <span class="tag">Open MSME</span></span>
+    <span class="brand"><span class="dot"></span> 0.1% GST Tracker <span class="tag">Open MSME</span></span>
     <span class="sp"></span>
     <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
     <button class="themer" type="button" data-themer>Theme</button>
@@ -53,7 +53,7 @@
     <p>The supplier invoices everything on <strong>12 Oct 2026</strong>. Day 1 is 13 Oct. Counting on: 19 days to 31 Oct, 49 to 30 Nov, 80 to 31 Dec, so <strong>day 90 is 10 Jan 2027</strong>.</p>
     <p>Shipping bill 7712345 of 20 Nov carries 800 valves and all the fittings; its EGM is dated 23 Nov. All three customs dates are before day 90, so that part is in time.</p>
     <p>On 29 Dec 2026 the tool shows the invoice as <em>Nearing day 90: 12 days left</em>, because 400 valves have no shipping bill. If nothing more is shipped, then on 11 Jan 2027 it turns red: 400 / 1,200 × ₹6,00,000 = <strong>₹2,00,000 of taxable value no longer qualifies</strong>. That is the amount the supplier loses the concession on. The tool does not work out the normal-rate tax or the interest.</p>
-    <pre><code>Invoice GT/2026/551 · day 90 is 10 Jan 2027
+    <pre tabindex="0"><code>Invoice GT/2026/551 · day 90 is 10 Jan 2027
 Brass valves    invoiced 1,200   shipped in time 800     not shipped 400
 Brass fittings  invoiced 340.5   shipped in time 340.5   not shipped 0
 29 Dec 2026  amber  Nearing day 90: 12 days left
@@ -65,7 +65,7 @@ Brass fittings  invoiced 340.5   shipped in time 340.5   not shipped 0
     <p>No 2026 official confirmation that the scheme is still in force was read; the GST Council listing shows no rescission. Check current rules.</p>
 
     <h2>Install and run</h2>
-    <pre><code>git clone https://github.com/sreenivas-sadhu-prabhakara/merchant-export-0-1-gst-concessional.git
+    <pre tabindex="0"><code>git clone https://github.com/sreenivas-sadhu-prabhakara/merchant-export-0-1-gst-concessional.git
 cd merchant-export-0-1-gst-concessional
 go build .
 ./merchant-export-0-1-gst-concessional -addr 127.0.0.1:8080 -data ./merchant-export-0-1-gst-concessional-data.json</code></pre>
