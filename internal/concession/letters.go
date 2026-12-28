@@ -274,7 +274,7 @@ var letterPage = template.Must(template.New("letter").Parse(`<!DOCTYPE html>
   <div class="wrap">
     <span class="brand"><span class="dot"></span> 0.1% GST Tracker <span class="tag">Open MSME</span></span>
     <span class="sp"></span>
-    <a class="home" href="/">Back to the tracker</a>
+    <a class="home" href="/">Back</a>
     <button class="themer" type="button" data-themer>Theme</button>
   </div>
 </header>
