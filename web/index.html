@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'; connect-src 'self'">
+<meta name="robots" content="noindex, nofollow">
+<title>Merchant Export 0.1% GST Concessional-Procurement Tracker · Open MSME</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="assets/theme-init.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="brand"><span class="dot"></span> 0.1% Procurement Tracker <span class="tag">Open MSME</span></span>
+    <span class="sp"></span>
+    <button class="themer" type="button" data-themer>Theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero compact">
+    <p class="eyebrow">Exports · India · Notification 40/2017-CT(R) and 41/2017-IT(R)</p>
+    <h1>Merchant export 0.1% GST procurement tracker</h1>
+    <p class="lede">Buy for export at 0.1% GST, and the concession holds only if you export within 90 days of the supplier's invoice and meet eight other conditions. Prepare the order and the copy for the supplier's officer, run a 90-day clock on every invoice line, and tie shipping bills and EGMs to the exact quantities they carried.</p>
+    <p class="small">Data file: <span class="mono" id="data-file">loading…</span>. It stays on this machine; nothing is sent anywhere.</p>
+  </section>
+
+  <div class="banner" id="problems" role="alert" hidden></div>
+
+  <nav class="tabs seg" aria-label="Sections">
+    <button type="button" data-tab="clock" aria-pressed="true">Day-90 clock</button>
+    <button type="button" data-tab="orders" aria-pressed="false">Orders</button>
+    <button type="button" data-tab="invoices" aria-pressed="false">Supplier invoices</button>
+    <button type="button" data-tab="exports" aria-pressed="false">Shipping bills</button>
+    <button type="button" data-tab="register" aria-pressed="false">Register</button>
+    <button type="button" data-tab="settings" aria-pressed="false">Settings &amp; rules</button>
+  </nav>
+
+  <p class="flash" id="flash" role="status" aria-live="polite" hidden></p>
+
+  <!-- ───────── clock ───────── -->
+  <section class="card panel" id="panel-clock">
+    <h2>Every supplier invoice against its day 90</h2>
+    <div class="row2">
+      <div class="field">
+        <label for="asof">As of <span class="hint">leave empty for today, or pick a day to look ahead</span></label>
+        <div class="inp"><input type="date" id="asof"></div>
+      </div>
+      <div class="field">
+        <span class="label">Warning window</span>
+        <p class="small" id="warn-text"></p>
+      </div>
+    </div>
+    <div class="counts" id="counts"></div>
+    <div id="board"></div>
+    <h3 class="sub">Orders whose clock has not started</h3>
+    <p class="hint">The 90 days run from the date of the supplier's tax invoice, not from your order. Until an invoice is recorded there is no clock, so an order can sit here unnoticed. Record each invoice the day it arrives.</p>
+    <div id="waiting"></div>
+    <p class="note">This answers from what you have recorded and from nothing else. An invoice you have not entered has no clock here. "Declared" means the tool is relying on your own statement; it cannot see your shipping bill, your warehouse or your post. Green means every condition this register can see is recorded as met. It is not a ruling that the concession applies.</p>
+  </section>
+
+  <!-- ───────── orders ───────── -->
+  <section class="card panel" id="panel-orders" hidden>
+    <h2 id="order-title">New concessional purchase order</h2>
+    <p class="hint">Condition (v): you place the order on the supplier and give a copy to the supplier's jurisdictional tax officer. The supplier's registration shows which officer (Centre or State, with range and division). Your own details come from Settings and are copied into each order.</p>
+    <div class="correcting" id="order-correcting" hidden></div>
+    <form id="order-form" novalidate>
+      <fieldset class="rule"><legend>Order</legend>
+        <div class="row2">
+          <div class="field"><label for="o-number">Order number</label><div class="inp"><input id="o-number" autocomplete="off" placeholder="e.g. PO/26-27/014"></div></div>
+          <div class="field"><label for="o-date">Order date</label><div class="inp"><input type="date" id="o-date"></div></div>
+        </div>
+      </fieldset>
+      <fieldset class="rule"><legend>You, the merchant exporter (copied from Settings)</legend>
+        <div class="row2">
+          <div class="field"><label for="o-ex-name">Business name</label><div class="inp"><input id="o-ex-name"></div></div>
+          <div class="field"><label for="o-ex-gstin">Your GSTIN</label><div class="inp"><input id="o-ex-gstin" class="mono" maxlength="20" autocomplete="off"></div></div>
+        </div>
+        <div class="field"><label for="o-ex-address">Address</label><div class="inp"><input id="o-ex-address"></div></div>
+        <div class="row2">
+          <div class="field"><label for="o-council">Export Promotion Council or Commodity Board <span class="hint">condition (iv)</span></label><div class="inp"><input id="o-council"></div></div>
+          <div class="field"><label for="o-rcmc">RCMC number</label><div class="inp"><input id="o-rcmc"></div></div>
+        </div>
+        <div class="field narrowfield"><label for="o-rcmc-to">RCMC valid to</label><div class="inp"><input type="date" id="o-rcmc-to"></div></div>
+      </fieldset>
+      <fieldset class="rule"><legend>Supplier</legend>
+        <div class="row2">
+          <div class="field"><label for="o-sup-name">Supplier's name</label><div class="inp"><input id="o-sup-name"></div></div>
+          <div class="field"><label for="o-sup-gstin">Supplier's GSTIN <span class="hint">goes on your shipping bill</span></label><div class="inp"><input id="o-sup-gstin" class="mono" maxlength="20" autocomplete="off"></div></div>
+        </div>
+        <div class="field"><label for="o-sup-address">Supplier's address</label><div class="inp"><input id="o-sup-address"></div></div>
+        <div class="field"><label for="o-officer">Supplier's jurisdictional tax officer <span class="hint">designation, range, division and office address, as on the supplier's registration</span></label><div class="inp"><input id="o-officer"></div></div>
+        <div class="field">
+          <label for="o-supply">Supply</label>
+          <select id="o-supply">
+            <option value="">Choose…</option>
+            <option value="intra">Intra-State: CGST 0.05% + SGST/UTGST 0.05%</option>
+            <option value="inter">Inter-State: IGST 0.1%</option>
+          </select>
+          <p class="small" id="o-supply-hint"></p>
+        </div>
+      </fieldset>
+      <fieldset class="rule"><legend>How the goods move (condition vi)</legend>
+        <div class="field">
+          <label for="o-route">Route</label>
+          <select id="o-route">
+            <option value="">Choose…</option>
+            <option value="direct">Directly from the supplier to the port, ICD, airport or land customs station</option>
+            <option value="warehouse">Directly from the supplier to a registered warehouse (needed to aggregate several suppliers)</option>
+          </select>
+        </div>
+        <div class="field" id="o-from-field"><label for="o-from">Port, ICD, airport or land customs station of export</label><div class="inp"><input id="o-from" placeholder="e.g. INNSA1 Nhava Sheva"></div></div>
+        <div class="field" id="o-wh-field" hidden><label for="o-wh">Registered warehouse <span class="hint">name and address</span></label><div class="inp"><input id="o-wh"></div></div>
+      </fieldset>
+      <fieldset class="rule"><legend>Goods</legend>
+        <p class="hint">Quantity up to 3 decimals, value in rupees up to 2. Commas only as digit groups (1,00,000 or 100,000); use a point for a decimal.</p>
+        <div id="o-lines"></div>
+        <button class="ghostbtn" type="button" id="o-add-line">Add a line</button>
+      </fieldset>
+      <div class="field" id="order-reason-field" hidden><label for="order-reason">Why is this being corrected? <span class="hint">kept in the register</span></label><div class="inp"><input id="order-reason"></div></div>
+      <div class="btnrow">
+        <button class="btn primary" type="submit" id="order-submit">Record the order</button>
+        <button class="btn" type="button" id="order-cancel" hidden>Cancel the correction</button>
+      </div>
+    </form>
+
+    <h3 class="sub">Orders recorded</h3>
+    <div id="orders-list"></div>
+  </section>
+
+  <!-- ───────── invoices ───────── -->
+  <section class="card panel" id="panel-invoices" hidden>
+    <h2 id="invoice-title">Record a supplier's tax invoice</h2>
+    <p class="hint">The 90-day clock starts on the invoice date. Type what the invoice says, line by line, against the order it supplies. Leave a line empty if this invoice does not include it.</p>
+    <div class="correcting" id="invoice-correcting" hidden></div>
+    <form id="invoice-form" novalidate>
+      <div class="field">
+        <label for="i-order">Against order</label>
+        <select id="i-order"></select>
+      </div>
+      <div class="row2">
+        <div class="field"><label for="i-number">Tax invoice number</label><div class="inp"><input id="i-number" autocomplete="off"></div></div>
+        <div class="field"><label for="i-date">Invoice date</label><div class="inp"><input type="date" id="i-date"></div></div>
+      </div>
+      <p class="small" id="i-deadline" aria-live="polite"></p>
+      <div id="i-lines"></div>
+      <div class="field" id="invoice-reason-field" hidden><label for="invoice-reason">Why is this being corrected?</label><div class="inp"><input id="invoice-reason"></div></div>
+      <div class="btnrow">
+        <button class="btn primary" type="submit">Record the invoice</button>
+        <button class="btn" type="button" id="invoice-cancel" hidden>Cancel the correction</button>
+      </div>
+    </form>
+
+    <h3 class="sub" id="wh-title">Receipt in a registered warehouse (condition viii)</h3>
+    <p class="hint">Only for orders routed through a warehouse. Endorse receipt on the tax invoice, get the warehouse operator's acknowledgement, and send both to the supplier and the supplier's officer.</p>
+    <div class="correcting" id="wh-correcting" hidden></div>
+    <form id="wh-form" novalidate>
+      <div class="field"><label for="w-invoice">Invoice</label><select id="w-invoice"></select></div>
+      <div class="row2">
+        <div class="field"><label for="w-date">Received in the warehouse on</label><div class="inp"><input type="date" id="w-date"></div></div>
+        <div class="field"><label for="w-ack">Warehouse operator's acknowledgement reference</label><div class="inp"><input id="w-ack"></div></div>
+      </div>
+      <div class="checkline"><input type="checkbox" id="w-endorsed"><label for="w-endorsed">Receipt is endorsed on the tax invoice</label></div>
+      <div class="field" id="wh-reason-field" hidden><label for="wh-reason">Why is this being corrected?</label><div class="inp"><input id="wh-reason"></div></div>
+      <div class="btnrow">
+        <button class="btn primary" type="submit">Record the receipt</button>
+        <button class="btn" type="button" id="wh-cancel" hidden>Cancel the correction</button>
+      </div>
+    </form>
+
+    <h3 class="sub">Invoices recorded</h3>
+    <div id="invoices-list"></div>
+  </section>
+
+  <!-- ───────── exports ───────── -->
+  <section class="card panel" id="panel-exports" hidden>
+    <h2 id="export-title">Record a shipping bill</h2>
+    <p class="hint">Type the quantity of each invoice line this shipping bill carries. A shipping bill alone does not prove the export: record its EGM or export report below when it is filed.</p>
+    <div class="correcting" id="export-correcting" hidden></div>
+    <form id="export-form" novalidate>
+      <div class="row2">
+        <div class="field"><label for="x-no">Shipping bill or bill of export number</label><div class="inp"><input id="x-no" autocomplete="off"></div></div>
+        <div class="field"><label for="x-port">Port code</label><div class="inp"><input id="x-port" class="mono" placeholder="e.g. INNSA1"></div></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label for="x-date">Shipping bill date</label><div class="inp"><input type="date" id="x-date"></div></div>
+        <div class="field"><label for="x-leo">Let export order date <span class="hint">if you have it</span></label><div class="inp"><input type="date" id="x-leo"></div></div>
+      </div>
+      <div id="x-lines"></div>
+      <div class="checkline"><input type="checkbox" id="x-gstin"><label for="x-gstin">I have checked: this shipping bill shows each supplier's GSTIN and tax invoice number listed above (condition iii)</label></div>
+      <div class="field" id="export-reason-field" hidden><label for="export-reason">Why is this being corrected?</label><div class="inp"><input id="export-reason"></div></div>
+      <div class="btnrow">
+        <button class="btn primary" type="submit">Record the shipping bill</button>
+        <button class="btn" type="button" id="export-cancel" hidden>Cancel the correction</button>
+      </div>
+    </form>
+
+    <h3 class="sub" id="egm-title">Export general manifest or export report</h3>
+    <div class="correcting" id="egm-correcting" hidden></div>
+    <form id="egm-form" novalidate>
+      <div class="field"><label for="g-export">Shipping bill</label><select id="g-export"></select></div>
+      <div class="row2">
+        <div class="field"><label for="g-no">EGM or export report number</label><div class="inp"><input id="g-no"></div></div>
+        <div class="field"><label for="g-date">EGM date</label><div class="inp"><input type="date" id="g-date"></div></div>
+      </div>
+      <div class="field" id="egm-reason-field" hidden><label for="egm-reason">Why is this being corrected?</label><div class="inp"><input id="egm-reason"></div></div>
+      <div class="btnrow">
+        <button class="btn primary" type="submit">Record the EGM</button>
+        <button class="btn" type="button" id="egm-cancel" hidden>Cancel the correction</button>
+      </div>
+    </form>
+
+    <h3 class="sub">Shipping bills recorded</h3>
+    <div id="exports-list"></div>
+  </section>
+
+  <!-- ───────── register ───────── -->
+  <section class="card panel" id="panel-register" hidden>
+    <h2>The register, every entry in the order it was made</h2>
+    <p class="hint">Nothing here is ever edited or deleted. A correction is a new entry that replaces an earlier one and says why; a withdrawal takes an entry out of the reckoning. Each entry carries a SHA-256 hash of itself and of the entry before it, so a change made to the file behind the tool's back shows up below as a break.</p>
+    <div id="verify"></div>
+    <div id="register-list"></div>
+  </section>
+
+  <!-- ───────── settings ───────── -->
+  <section class="card panel" id="panel-settings" hidden>
+    <h2>Your details</h2>
+    <p class="hint">Copied into each new order. Changing them here does not change orders already recorded: those keep the details they were placed under, and the tool lists any that now differ.</p>
+    <form id="settings-form" novalidate>
+      <div class="row2">
+        <div class="field"><label for="s-name">Business name</label><div class="inp"><input id="s-name"></div></div>
+        <div class="field"><label for="s-gstin">GSTIN</label><div class="inp"><input id="s-gstin" class="mono" maxlength="20" autocomplete="off"></div></div>
+      </div>
+      <div class="field"><label for="s-address">Address</label><div class="inp"><input id="s-address"></div></div>
+      <div class="row2">
+        <div class="field"><label for="s-council">Export Promotion Council or Commodity Board</label><div class="inp"><input id="s-council"></div></div>
+        <div class="field"><label for="s-rcmc">RCMC number</label><div class="inp"><input id="s-rcmc"></div></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label for="s-rcmc-to">RCMC valid to</label><div class="inp"><input type="date" id="s-rcmc-to"></div></div>
+        <div class="field"><label for="s-warn">Flag invoices this many days before day 90 <span class="hint">your choice, not a rule</span></label><div class="inp"><input id="s-warn" inputmode="numeric"></div></div>
+      </div>
+      <div class="btnrow"><button class="btn primary" type="submit">Save</button></div>
+    </form>
+    <p class="flash" id="stale" hidden></p>
+
+    <h2>The rules this tool applies</h2>
+    <div class="tablewrap" tabindex="0">
+      <table class="breakdown stack" id="rules-table">
+        <thead><tr><th>Rule</th><th>Figure</th><th>Where it comes from</th><th>Status</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <h3 class="sub">The nine conditions, shortened</h3>
+    <ol class="conds" id="conds"></ol>
+    <p class="note">What this tool does not do: it does not compute the tax at the normal rate or the interest that falls due when the concession is lost; it does not file anything or check any government portal; it does not prepare the supplier's refund claim (Form RFD-01, replaced on 1 December 2026); it does not track the FEMA realisation of your export proceeds or an LUT under Rule 96A. For those, see the other Open MSME export tools.</p>
+  </section>
+
+  <dialog id="sent-dialog" aria-labelledby="sent-title">
+    <form id="sent-form" method="dialog" novalidate>
+      <h2 id="sent-title">Mark a letter as sent</h2>
+      <p class="small" id="sent-what"></p>
+      <div class="correcting" id="sent-correcting" hidden></div>
+      <div class="row2">
+        <div class="field"><label for="sent-on">Sent on</label><div class="inp"><input type="date" id="sent-on"></div></div>
+        <div class="field"><label for="sent-mode">How</label><div class="inp"><input id="sent-mode" placeholder="email, hand delivery with receipt, speed post…"></div></div>
+      </div>
+      <div class="field"><label for="sent-note">Acknowledgement or note <span class="hint">optional</span></label><div class="inp"><input id="sent-note"></div></div>
+      <div class="field" id="sent-reason-field" hidden><label for="sent-reason">Why is this being corrected?</label><div class="inp"><input id="sent-reason"></div></div>
+      <p class="flash" id="sent-flash" role="status" hidden></p>
+      <div class="btnrow">
+        <button class="btn primary" type="submit" value="save" id="sent-save">I sent it: record this</button>
+        <button class="btn" type="button" id="sent-close">Close</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="void-dialog" aria-labelledby="void-title">
+    <form id="void-form" method="dialog" novalidate>
+      <h2 id="void-title">Withdraw an entry</h2>
+      <p class="small" id="void-what"></p>
+      <div class="field"><label for="void-reason">Why? <span class="hint">kept in the register</span></label><div class="inp"><input id="void-reason"></div></div>
+      <p class="flash" id="void-flash" role="status" hidden></p>
+      <div class="btnrow">
+        <button class="btn primary" type="submit" value="save">Withdraw it</button>
+        <button class="btn" type="button" id="void-close">Close</button>
+      </div>
+    </form>
+  </dialog>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">Part of Open MSME. MIT licence. Runs on your own machine. Not legal or tax advice; the notifications and your adviser govern.</div>
+</footer>
+
+<script src="assets/ui.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

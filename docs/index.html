@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'">
+<title>Merchant Export 0.1% GST Concessional-Procurement Tracker · Open MSME</title>
+<meta name="description" content="A free, offline tool for merchant exporters buying at 0.1% GST under Notifications 40/2017-CT(R) and 41/2017-IT(R): it prepares the order and the copy for the supplier's officer, runs a 90-day clock on every invoice line, and ties shipping bills and EGMs to the quantities they carried.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="assets/theme-init.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="brand"><span class="dot"></span> 0.1% Procurement Tracker <span class="tag">Open MSME</span></span>
+    <span class="sp"></span>
+    <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+    <button class="themer" type="button" data-themer>Theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">Exports · India · Notification 40/2017-CT(R) and 41/2017-IT(R)</p>
+    <h1>Merchant export 0.1% GST procurement tracker</h1>
+    <p class="lede">A merchant exporter can buy goods for export with only 0.1% GST charged. The concession holds only if the goods are exported within 90 days of the supplier's invoice and eight other conditions are met. Miss one and full tax with interest comes back to the deal. This tool keeps each purchase in view until it is exported and proved.</p>
+    <div class="who">
+      <span class="pill">Merchant exporters and their accountants</span>
+      <span class="pill reg">Notif. 40/2017-CT(R) · 41/2017-IT(R)</span>
+      <span class="pill">One binary, runs on your own machine</span>
+    </div>
+  </section>
+
+  <div class="prose">
+
+    <h2>What it does</h2>
+    <ul>
+      <li><strong>Prepares the papers.</strong> The purchase order to the supplier, the copy for the supplier's jurisdictional officer (condition v), the warehouse covering letter (condition viii) and, once exported, a proof-of-export letter for each supplier (condition ix). All are printable, and all are the tool's own working layout: neither notification prescribes a format.</li>
+      <li><strong>Runs a 90-day clock on every supplier invoice line.</strong> Day 90 is shown as a date. Invoices with goods still to export are flagged inside a window you set, 15 days by default.</li>
+      <li><strong>Ties each shipping bill and EGM to the quantities it carried.</strong> Exporting 800 of 1,200 pieces is not "exported". After day 90 the tool states the taxable value that no longer qualifies.</li>
+      <li><strong>Shows all nine conditions for every invoice</strong>, each as met, declared by you, to do, check or failed, with the notification's own numbering. It never calls a purchase compliant.</li>
+      <li><strong>Keeps an append-only, hash-chained register.</strong> A correction is a new entry with a reason, and the original stays visible. The chain is re-checked on every view and names the first entry that does not match.</li>
+      <li><strong>Sends nothing.</strong> You mark a letter as sent once it has gone; until then it reads "prepared, not marked sent".</li>
+    </ul>
+
+    <h2>Worked example (made up)</h2>
+    <p>The names, GSTINs and numbers below are invented to show the arithmetic. Do not copy them.</p>
+    <p>A Pune exporter places order PO/26/014 on 5 Oct 2026 on a Rajkot supplier: 1,200 brass valves for ₹6,00,000 and 340.5 kg of brass fittings for ₹1,70,250, to move directly to Nhava Sheva. The supply is inter-State, so IGST is at 0.1%: 0.1% of ₹7,70,250 is ₹770.25. The copy goes to the supplier's range officer on 6 Oct.</p>
+    <p>The supplier invoices everything on <strong>12 Oct 2026</strong>. Day 1 is 13 Oct. Counting on: 19 days to 31 Oct, 49 to 30 Nov, 80 to 31 Dec, so <strong>day 90 is 10 Jan 2027</strong>.</p>
+    <p>Shipping bill 7712345 of 20 Nov carries 800 valves and all the fittings; its EGM is dated 23 Nov. All three customs dates are before day 90, so that part is in time.</p>
+    <p>On 29 Dec 2026 the tool shows the invoice as <em>Nearing day 90: 12 days left</em>, because 400 valves have no shipping bill. If nothing more is shipped, then on 11 Jan 2027 it turns red: 400 / 1,200 × ₹6,00,000 = <strong>₹2,00,000 of taxable value no longer qualifies</strong>. That is the amount the supplier loses the concession on. The tool does not work out the normal-rate tax or the interest.</p>
+    <pre><code>Invoice GT/2026/551 · day 90 is 10 Jan 2027
+Brass valves    invoiced 1,200   shipped in time 800     not shipped 400
+Brass fittings  invoiced 340.5   shipped in time 340.5   not shipped 0
+29 Dec 2026  amber  Nearing day 90: 12 days left
+11 Jan 2027  red    Day 90 has passed with goods not exported: ₹2,00,000.00 no longer qualifies</code></pre>
+
+    <h2>The rules it applies</h2>
+    <p>The notification text was read in the GST Council's copy of <a href="https://gstcouncil.gov.in/sites/default/files/2024-05/download_64.pdf">Notification No. 40/2017-Central Tax (Rate)</a> and a <a href="https://tenders.bhel.com/sites/default/files/annexure-vi_-notification-40-dt-23-oct-2017-cgst-rate-for-supplies-to-merchant-exporters-1604036164.pdf">copy of both notifications</a> on 29 December 2026. Central tax is exempt above 0.05%, integrated tax above 0.1%; the State or UT tax is cut to 0.05% by each State's own notification. The supplier is not eligible for the exemption if the goods are not exported within ninety days from the date of the tax invoice.</p>
+    <p><strong>Counting the 90 days</strong> follows section 9 of the General Clauses Act, 1897, under which "from" excludes the first day. That is the tool's reading, so an export whose last customs date falls on day 90 itself is flagged amber rather than green. The notifications also do not say whether the shipping bill, let export order or EGM date is the date of export. Where they fall on either side of day 90 the tool says "check" and never calls it in time.</p>
+    <p>No 2026 official confirmation that the scheme is still in force was read; the GST Council listing shows no rescission. Check current rules.</p>
+
+    <h2>Install and run</h2>
+    <pre><code>git clone https://github.com/sreenivas-sadhu-prabhakara/merchant-export-0-1-gst-concessional.git
+cd merchant-export-0-1-gst-concessional
+go build .
+./merchant-export-0-1-gst-concessional -addr 127.0.0.1:8080 -data ./merchant-export-0-1-gst-concessional-data.json</code></pre>
+    <p>Then open the address it prints. You need Go 1.25 or later and nothing else. Everything stays in the one data file, readable only by your user account; the tool makes no network connection.</p>
+
+    <h2>What it does not do</h2>
+    <p>It does not compute normal-rate tax or interest, file anything, or connect to any government system. It does not prepare the supplier's refund claim on the new Form RFD-01 (in use from 1 December 2026). Related Open MSME tools: <a href="https://sreenivas-sadhu-prabhakara.github.io/gst-export-refund-reconciler-6a-rfd/">GST Export Refund Reconciler</a>, <a href="https://sreenivas-sadhu-prabhakara.github.io/export-proceeds-radar-edpms-ebrc/">Export Proceeds Radar</a>, <a href="https://sreenivas-sadhu-prabhakara.github.io/lut-autopilot-annual-rfd-11-pack/">LUT Autopilot</a> and <a href="https://sreenivas-sadhu-prabhakara.github.io/rcmc-export-council-compass/">RCMC &amp; Export-Council Compass</a>.</p>
+    <div class="note"><p>This is a record-keeping aid, not tax advice. It knows only what you record: an invoice you have not entered has no clock. The notifications and your adviser govern.</p></div>
+  </div>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Open MSME · free tools for small businesses · MIT licensed</span>
+    <span><a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a></span>
+  </div>
+</footer>
+
+<script src="assets/ui.js"></script>
+</body>
+</html>

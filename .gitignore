@@ -1,0 +1,16 @@
+# the built binary
+/merchant-export-0-1-gst-concessional
+/merchant-export-0-1-gst-concessional.exe
+
+# the register holds suppliers' GSTINs and your trade: never commit it
+*-data.json
+*-data.json.tmp-*
+
+# scratch space for test runs and the gate
+.tmp/
+
+.DS_Store
+*.swp
+*~
+.idea/
+.vscode/
